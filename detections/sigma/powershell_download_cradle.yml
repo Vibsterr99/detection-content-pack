@@ -1,0 +1,33 @@
+title: Powershell script downloaded on memory
+id: a1b2c3d4-0001-0001-0001-000000000002
+status: test
+description: Windows PowerShell command downloaded and then it is executed in memory.
+author: Vaibhav Srivastava
+date: 2026/04/13
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith: \powershell.exe
+    selection_cmd:
+        CommandLine|contains:
+            - 'iwr'
+            - 'Invoke-WebRequest'
+            - 'irm '
+            - 'Invoke-RestMethod'
+            - 'Net.WebClient'
+            - 'DownloadString'
+            - 'Start-BitsTransfer'
+            - 'http://'
+            - 'https://'
+
+    condition: selection_img and selection_cmd
+falsepositives:
+    - Admin might use this to download a script from a company server to install a config or run a specific command
+level: medium
+tags:
+    - attack.execution
+    - attack.t1059.001
+    - attack.command_and_control
+    - attack.t1105 

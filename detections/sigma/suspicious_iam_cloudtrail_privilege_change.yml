@@ -1,0 +1,30 @@
+title: Suspicious IAM Privilege Change
+id: a1b2c3d4-0001-0001-0001-000000000010
+status: test
+description: Detects high-risk IAM changes in AWS that attach administrative policies to users, which may indicate privilege escalation or persistence in the cloud control plane.
+author: Vaibhav Srivastava
+date: 2026/04/20
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    source:
+        eventSource: 'iam.amazonaws.com'
+    action:
+        eventName:
+            - 'AttachUserPolicy'
+            - 'PutUserPolicy'
+            - 'AddUserToGroup'
+            - 'CreatePolicyVersion'
+            - 'UpdateAssumeRolePolicy'
+    admin_policy:
+        requestParameters.policyArn|contains: 'AdministratorAccess'
+    condition: source and action and admin_policy
+falsepositives:
+    - Approved IAM automation roles during infrastructure provisioning
+    - Terraform or CloudFormation deployments that modify IAM policies
+level: critical
+tags:
+    - attack.privilege_escalation
+    - attack.persistence
+    - attack.t1098

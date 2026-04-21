@@ -1,0 +1,25 @@
+title: Service Creation Via Sc.exe
+id: a1b2c3d4-0001-0001-0001-000000000005
+status: test
+description: Detects new Windows service creation via sc.exe, which may indicate attacker persistence through a malicious service.
+author: Vaibhav Srivastava
+date: 2026/04/16
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith: '\sc.exe'
+    selection_cmd:
+        CommandLine|contains|all:
+            - 'create'
+            - 'binPath'
+            - 'start'
+    condition: selection_img and selection_cmd
+falsepositives:
+    - admin might have created a service which needs to be run only for specific system audit or cleaning.
+level: high
+tags:
+    - attack.persistence
+    - attack.privilege_escalation
+    - attack.t1543.003

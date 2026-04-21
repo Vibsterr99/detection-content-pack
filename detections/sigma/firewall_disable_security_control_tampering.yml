@@ -1,0 +1,24 @@
+title: Firewall Disable Via Netsh
+id: a1b2c3d4-0001-0001-0001-000000000008
+status: test
+description: Detects Windows Firewall being disabled via netsh.exe, which may indicate an attacker impairing host defenses to operate freely.
+author: Vaibhav Srivastava
+date: 2026/04/18
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith: '\netsh.exe'
+    selection_cmd:
+        CommandLine|contains|all:
+            - 'advfirewall'
+            - 'state off'
+    condition: selection_img and selection_cmd
+falsepositives:
+    - IT administrators temporarily disabling firewall for network troubleshooting
+    - Lab or staging environments with known maintenance windows
+level: high
+tags:
+    - attack.defense_evasion
+    - attack.t1562.004

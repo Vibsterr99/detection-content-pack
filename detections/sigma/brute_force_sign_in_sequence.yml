@@ -1,0 +1,21 @@
+title: Repeated Failed Logons Possible Brute Force
+id: a1b2c3d4-0001-0001-0001-000000000009
+status: test
+description: Detects failed authentication attempts that may indicate brute-force or password spraying. Correlation logic (5+ failures from same source in 5 minutes) must be implemented at the platform level.
+author: Vaibhav Srivastava
+date: 2026/04/19
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4625
+    condition: selection
+falsepositives:
+    - Vulnerability scanners or password audit tools
+    - Service accounts with expired credentials failing repeatedly
+    - VPN or federation services generating authentication noise
+level: medium
+tags:
+    - attack.credential_access
+    - attack.t1110

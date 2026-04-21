@@ -1,0 +1,26 @@
+title: Local Admin Account Creation Or Elevation
+id: a1b2c3d4-0001-0001-0001-000000000007
+status: test
+description: Detects creation of a new local account or addition of an account to the local Administrators group, which may indicate privilege escalation or persistence.
+author: Vaibhav Srivastava
+date: 2026/04/18
+logsource:
+    product: windows
+    service: security
+detection:
+    create:
+        EventID: 4720
+    add_admin:
+        EventID:
+            - 4728
+            - 4732
+            - 4756
+    condition: create or add_admin
+falsepositives:
+    - IT provisioning processes creating service accounts
+    - Approved break-glass account creation during incident response
+level: high
+tags:
+    - attack.persistence
+    - attack.t1136.001
+    - attack.t1098

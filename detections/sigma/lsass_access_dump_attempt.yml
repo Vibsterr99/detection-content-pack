@@ -1,0 +1,21 @@
+title: LSASS Access Or Dump Attempt
+id: a1b2c3d4-0001-0001-0001-000000000006
+status: test
+description: Detects processes accessing LSASS memory via Sysmon ProcessAccess events, which may indicate credential dumping tools like Mimikatz, ProcDump, or comsvcs.dll.
+author: Vaibhav Srivastava
+date: 2026/04/18
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 10
+        TargetImage|endswith: '\lsass.exe'
+    condition: selection
+falsepositives:
+    - Legitimate EDR or antivirus products scanning process memory
+    - Windows system processes like svchost.exe accessing LSASS for authentication
+level: critical
+tags:
+    - attack.credential_access
+    - attack.t1003.001
